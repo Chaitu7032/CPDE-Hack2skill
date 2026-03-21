@@ -1,12 +1,11 @@
 import { Box, Paper, Stack, Typography } from '@mui/material'
 import { useMemo } from 'react'
 import PsychologyAltOutlinedIcon from '@mui/icons-material/PsychologyAltOutlined'
-import { educationCards } from '../content/educationCards.js'
+import { getEducationCardForDay } from '../content/educationCards.js'
 
 export default function DidYouKnowCard() {
   const card = useMemo(() => {
-    const day = new Date().getDate()
-    return educationCards[day % educationCards.length]
+    return getEducationCardForDay()
   }, [])
 
   return (

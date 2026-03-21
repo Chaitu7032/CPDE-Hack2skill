@@ -26,3 +26,7 @@ export const educationCards = [
     action: 'Check the Red/Yellow zones near field edges.',
   },
 ]
+
+export function getEducationCardForDay(dayNumber = new Date().getDate()) {
+  return educationCards[dayNumber % educationCards.length]
+}
